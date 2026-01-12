@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Termékek</title></head>
+<body>
+
+<div style="background-color: #eee; padding: 10px;">
+    <a href="/categories">Kategóriák</a> | <a href="/products">Termékek</a>
+</div>
+
+<h1>Termékek listája</h1>
+<a href="/products/new">Új termék hozzáadása</a>
+<br><br>
+
+<table border="1" cellpadding="5">
+    <thead>
+    <tr>
+        <th>Név</th>
+        <th>Ár</th>
+        <th>Kategória</th> <th>Műveletek</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="prod : ${products}">
+        <td th:text="${prod.name}">Laptop</td>
+        <td th:text="${prod.price}">150000</td>
+        <td th:text="${prod.category != null} ? ${prod.category.name} : 'Nincs'">Elektronika</td>
+        <td>
+            <a th:href="@{/products/edit/{id}(id=${prod.id})}">Szerkesztés</a> |
+            <a th:href="@{/products/delete/{id}(id=${prod.id})}">Törlés</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

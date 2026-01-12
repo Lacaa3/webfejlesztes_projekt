@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Kategória űrlap</title></head>
+<body>
+
+<h1>Kategória szerkesztése/létrehozása</h1>
+
+<form action="#" th:action="@{/categories/save}" th:object="${category}" method="post">
+    <input type="hidden" th:field="*{id}" />
+
+    <label>Kategória neve:</label>
+    <input type="text" th:field="*{name}" required />
+
+    <button type="submit">Mentés</button>
+</form>
+
+<a href="/categories">Vissza a listához</a>
+
+</body>
+</html>

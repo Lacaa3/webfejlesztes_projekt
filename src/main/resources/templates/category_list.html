@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Kategóriák</title></head>
+<body>
+
+<div style="background-color: #eee; padding: 10px;">
+    <a href="/categories">Kategóriák</a> | <a href="/products">Termékek</a>
+</div>
+
+<h1>Kategóriák listája</h1>
+<a href="/categories/new">Új kategória hozzáadása</a>
+<br><br>
+
+<table border="1" cellpadding="5">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Név</th>
+        <th>Műveletek</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="cat : ${categories}">
+        <td th:text="${cat.id}">1</td>
+        <td th:text="${cat.name}">Elektronika</td>
+        <td>
+            <a th:href="@{/categories/edit/{id}(id=${cat.id})}">Szerkesztés</a> |
+            <a th:href="@{/categories/delete/{id}(id=${cat.id})}">Törlés</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

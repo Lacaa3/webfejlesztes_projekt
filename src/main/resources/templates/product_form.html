@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Termék űrlap</title></head>
+<body>
+
+<h1>Termék szerkesztése</h1>
+
+<form action="#" th:action="@{/products/save}" th:object="${product}" method="post">
+    <input type="hidden" th:field="*{id}" />
+
+    <div>
+        <label>Termék neve:</label>
+        <input type="text" th:field="*{name}" required />
+    </div>
+    <br>
+    <div>
+        <label>Ár:</label>
+        <input type="number" th:field="*{price}" required />
+    </div>
+    <br>
+    <div>
+        <label>Leírás:</label>
+        <input type="text" th:field="*{description}" />
+    </div>
+    <br>
+    <div>
+        <label>Kategória:</label>
+        <select th:field="*{category}">
+            <option th:each="cat : ${categories}"
+                    th:value="${cat.id}"
+                    th:text="${cat.name}">
+            </option>
+        </select>
+    </div>
+    <br>
+    <button type="submit">Mentés</button>
+</form>
+
+<a href="/products">Vissza a listához</a>
+
+</body>
+</html>
